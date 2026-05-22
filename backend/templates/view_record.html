@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>查看记录 - {{ record.name }}</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 20px; background-color: #f5f5f5; }
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding: 10px 20px; background: white; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .header h1 { margin: 0; color: #333; }
+        .header a { padding: 8px 16px; background: #667eea; color: white; text-decoration: none; border-radius: 4px; }
+        .record-card { background: white; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); padding: 30px; max-width: 600px; margin: 0 auto; }
+        .record-card h2 { text-align: center; color: #333; margin-bottom: 30px; padding-bottom: 15px; border-bottom: 2px solid #667eea; }
+        .photo-container { text-align: center; margin-bottom: 30px; }
+        .photo-container img { max-width: 200px; max-height: 280px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        .photo-container .no-photo { width: 200px; height: 280px; display: flex; justify-content: center; align-items: center; background: #f5f5f5; border-radius: 8px; color: #999; }
+        .info-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+        .info-item { padding: 15px; background: #f8f9fa; border-radius: 8px; }
+        .info-item .label { font-weight: 600; color: #666; margin-bottom: 5px; }
+        .info-item .value { color: #333; font-size: 16px; }
+        .footer { text-align: center; margin-top: 30px; padding-top: 20px; border-top: 1px solid #eee; }
+        .footer a { margin: 0 10px; padding: 10px 20px; border-radius: 4px; text-decoration: none; }
+        .footer .back { background: #667eea; color: white; }
+        .footer .delete { background: #dc3545; color: white; }
+    </style>
+</head>
+<body>
+    <div class="header"><h1>📋 查看记录</h1><a href="/">返回列表</a></div>
+    <div class="record-card">
+        <h2>{{ record.name }} 的健康证明记录</h2>
+        <div class="photo-container">{% if record.photo_data %}<img src="{{ record.photo_data }}">{% else %}<div class="no-photo">暂无照片</div>{% endif %}</div>
+        <div class="info-grid">
+            <div class="info-item"><div class="label">姓名</div><div class="value">{{ record.name }}</div></div>
+            <div class="info-item"><div class="label">性别</div><div class="value">{{ record.gender }}</div></div>
+            <div class="info-item"><div class="label">年龄</div><div class="value">{{ record.age }}</div></div>
+            <div class="info-item"><div class="label">身份证号</div><div class="value">{{ record.id_number }}</div></div>
+            <div class="info-item"><div class="label">类别</div><div class="value">{{ record.category }}</div></div>
+            <div class="info-item"><div class="label">健康证编号</div><div class="value">{{ record.number }}</div></div>
+            <div class="info-item"><div class="label">体检机构1</div><div class="value">{{ record.hospital1 or '-' }}</div></div>
+            <div class="info-item"><div class="label">体检机构2</div><div class="value">{{ record.hospital2 or '-' }}</div></div>
+            <div class="info-item"><div class="label">体检机构3</div><div class="value">{{ record.hospital3 or '-' }}</div></div>
+            <div class="info-item"><div class="label">有效期至</div><div class="value">{{ record.expiration_date }}</div></div>
+            <div class="info-item"><div class="label">创建时间</div><div class="value">{{ record.created_at.strftime('%Y-%m-%d %H:%M:%S') }}</div></div>
+            <div class="info-item"><div class="label">记录ID</div><div class="value" style="font-size:12px;">{{ record.id }}</div></div>
+        </div>
+        <div class="footer"><a href="/" class="back">返回列表</a><a href="/delete/{{ record.id }}" class="delete" onclick="return confirm('确定删除?')">删除记录</a></div>
+    </div>
+</body>
+</html>

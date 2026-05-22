@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>后台管理登录</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; display: flex; justify-content: center; align-items: center; margin: 0; }
+        .login-container { background: white; padding: 40px; border-radius: 16px; box-shadow: 0 20px 60px rgba(0,0,0,0.3); text-align: center; max-width: 400px; width: 90%; }
+        .login-container h2 { margin-bottom: 30px; color: #333; }
+        .login-container input { width: 100%; padding: 15px; font-size: 16px; border: 2px solid #ddd; border-radius: 8px; margin-bottom: 20px; box-sizing: border-box; text-align: center; }
+        .login-container button { width: 100%; padding: 15px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; border-radius: 8px; cursor: pointer; }
+        .error { color: #ff6b6b; font-size: 14px; }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <h2>🔐 后台管理登录</h2>
+        <form method="post">
+            <input type="password" name="password" placeholder="请输入密码" required>
+            <button type="submit">登录</button>
+            {% if error %}<p class="error">{{ error }}</p>{% endif %}
+        </form>
+        <p style="color: #999; font-size: 14px;">默认密码: admin123</p>
+    </div>
+</body>
+</html>
